@@ -7,6 +7,16 @@ import { readArchive } from '../src/archive.js';
 import { compare } from '../src/compare.js';
 import { markdown } from '../src/format.js';
 
+test('UI controls and SVG symbols have unique IDs and all references resolve', () => {
+  const source = name => readFileSync(new URL('../web/' + name, import.meta.url), 'utf8');
+  const html = source('index.html');
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  const known = new Set(ids);
+  assert.equal(known.size, ids.length, 'An ID is shared by multiple elements');
+  for (const [, id] of html.matchAll(/<use href="#([^"]+)"/g)) assert.ok(known.has(id), id);
+  for (const [, id] of source('app.js').matchAll(/\bel\('([^']+)'\)/g)) assert.ok(known.has(id), id);
+});
+
 test('offline page permits its own code and reproduces the CLI demo', async () => {
   await import('../scripts/build.js');
   const read = path => readFileSync(new URL('../' + path, import.meta.url));
