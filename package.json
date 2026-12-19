@@ -1,0 +1,17 @@
+{
+  "name": "tarbloom",
+  "version": "0.1.0",
+  "description": "Compare two npm tarballs locally. Find missing entry points and review file changes before release.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "tarbloom": "./bin/tarbloom.js" },
+  "files": ["bin", "src", "examples/*.tgz"],
+  "repository": "github:jintkim12/tarbloom",
+  "homepage": "https://jintkim12.github.io/tarbloom/",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "examples": "node scripts/examples.js"
+  }
+}
