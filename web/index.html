@@ -5,6 +5,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Compare npm tarballs locally. Review entry files, exports, package size and file changes before publishing.">
+  <meta property="og:title" content="Tarbloom · Compare npm releases offline">
+  <meta property="og:description" content="Catch missing entry files and dropped exports before you publish. Try a real release comparison without uploading a file.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jintkim12.github.io/tarbloom/">
   <title>Tarbloom · npm release comparison</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c43df'/%3E%3Cpath d='M16 5V27M5 16H27M8 8L24 24M24 8L8 24' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <!-- styles -->
@@ -54,7 +58,14 @@
       </button>
     </section>
     <input type="file" id="picker" accept=".tgz,.tar.gz" hidden>
-    <div class="local"><svg class="icon"><use href="#lock"/></svg>Files stay on your device <span>·</span> 32 MiB per archive</div>
+    <div class="context">
+      <div class="local"><svg class="icon"><use href="#lock"/></svg>Files stay on your device <span>·</span> 32 MiB per archive</div>
+      <button class="link" id="switch-example" hidden>Try Chalk 4 → 5</button>
+    </div>
+    <div id="chalk-context" hidden>
+      <strong>Chalk 4.1.2 → 5.0.0</strong> · This example uses file inventories from the two published releases. Review the new export map if you import internal paths.
+      <a href="https://github.com/jintkim12/tarbloom/blob/main/docs/corpus.md#try-the-chalk-comparison" target="_blank" rel="noreferrer">Reproduce the comparison ↗</a>
+    </div>
     <div id="message" role="status" hidden></div>
     <noscript>Enable JavaScript to compare local packages.</noscript>
     <section id="report" aria-labelledby="package" hidden>
@@ -75,6 +86,10 @@
           <div id="chart"></div>
           <div class="metrics"><div>Compressed<strong id="gzip"></strong></div><div>Files<strong id="count"></strong></div></div>
         </section>
+      </div>
+      <div class="feedback">
+        <span>Did a finding change what you shipped?</span>
+        <a href="https://github.com/jintkim12/tarbloom/discussions/1" target="_blank" rel="noreferrer">Share feedback on GitHub ↗</a>
       </div>
       <section class="card filelist">
         <div class="section-title"><h3>Package files <span id="total"></span></h3>

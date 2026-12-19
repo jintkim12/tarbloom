@@ -12,6 +12,7 @@ Use Node.js 22 or newer with npm. Clone the repository and run commands from its
 - Run `npm run build` to produce the single-file web app in `dist/index.html`. Open it locally, try the example, switch the releases, search files and export a report.
 - Run `node bin/tarbloom.js examples/before.tgz examples/after.tgz`. Expect status 1 because the sample omits its declaration file. Compare the first archive with itself for a passing run.
 - Run `npm run examples` to regenerate the sample archives from source if the demo changes. Review their contents before committing.
+- Check the [Chalk example](../corpus.md#try-the-chalk-comparison) using `dist/index.html#chalk`. Confirm the sample switches correctly, and real packages stay local. The public feedback link goes to [the maintainer discussion](https://github.com/jintkim12/tarbloom/discussions/1).
 
 ## Operating the project
 

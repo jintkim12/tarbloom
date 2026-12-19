@@ -1,0 +1,129 @@
+[
+  {
+    "manifest": {
+      "name": "chalk",
+      "version": "4.1.2",
+      "main": "source",
+      "engines": {
+        "node": ">=10"
+      }
+    },
+    "files": [
+      {
+        "path": "index.d.ts",
+        "size": 8899,
+        "sha256": "0d14fa22c41fdc7277e6f71473b20ebc07f40f00e38875142335d5b63cdfc9d2"
+      },
+      {
+        "path": "license",
+        "size": 1109,
+        "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      },
+      {
+        "path": "package.json",
+        "size": 1197,
+        "sha256": "9cd907d34a45cb73b5c8a459d5602a36ccd456794665c529a3a5b0f02e196f26"
+      },
+      {
+        "path": "readme.md",
+        "size": 13365,
+        "sha256": "b93f6d0b7d7ae17c159d80dc87d583c4432dba330b3094ba85d8c33d12eb7694"
+      },
+      {
+        "path": "source/index.js",
+        "size": 6075,
+        "sha256": "a7eda1e88414e0e3f050a09621a35e8d656550077da044606c16b053148f6459"
+      },
+      {
+        "path": "source/templates.js",
+        "size": 3367,
+        "sha256": "546f8511507d2e842cac590f99dc550dfe2b21f7fdcd12ab071ff5aaa3e770d5"
+      },
+      {
+        "path": "source/util.js",
+        "size": 1035,
+        "sha256": "9d5cbee8050b580d28fc1de92987ee0237cf609415da8dc781920074f278c016"
+      }
+    ],
+    "compressedSize": 11577,
+    "unpackedSize": 35047,
+    "filename": "chalk-4.1.2.tgz"
+  },
+  {
+    "manifest": {
+      "name": "chalk",
+      "version": "5.0.0",
+      "type": "module",
+      "exports": "./source/index.js",
+      "types": "./source/index.d.ts",
+      "engines": {
+        "node": "^12.17.0 || ^14.13 || >=16.0.0"
+      }
+    },
+    "files": [
+      {
+        "path": "license",
+        "size": 1117,
+        "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      },
+      {
+        "path": "package.json",
+        "size": 1371,
+        "sha256": "c30b08b22ad1c7766df2b33ec965b0b360f86f34f7084e86e2eab3ee49211ff7"
+      },
+      {
+        "path": "readme.md",
+        "size": 11894,
+        "sha256": "a26071986d49a7c488045f2785bf884a1e92f37d72727d31ade4aac119bee8b5"
+      },
+      {
+        "path": "source/index.d.ts",
+        "size": 6204,
+        "sha256": "c1fffa8e392fc4e56ac745b741f22c048037cc14e7be64339539a10ce9a0c12f"
+      },
+      {
+        "path": "source/index.js",
+        "size": 5581,
+        "sha256": "b2b964f403924a2c56bdd8b29c22d600c4f7115e35de1004993c4b8f957cbe87"
+      },
+      {
+        "path": "source/utilities.js",
+        "size": 1021,
+        "sha256": "77f4a7c658824a880eda9c435c36707ee1476f954010f18ac653783d9502b813"
+      },
+      {
+        "path": "source/vendor/ansi-styles/index.d.ts",
+        "size": 4044,
+        "sha256": "503d809e7ed1612dd7a410e2d1db2b2aa5a536215a414394cb9191e8dfe7e701"
+      },
+      {
+        "path": "source/vendor/ansi-styles/index.js",
+        "size": 5136,
+        "sha256": "9a04bd038756b1fa51f4e6f35227ee4bff127986eafcd6951eec84f33dd71e8a"
+      },
+      {
+        "path": "source/vendor/supports-color/browser.d.ts",
+        "size": 36,
+        "sha256": "09d791bf6471207eb7553c17a6cb03d6e6bd1d789f19bbec67da2b08ec9bb570"
+      },
+      {
+        "path": "source/vendor/supports-color/browser.js",
+        "size": 327,
+        "sha256": "fe876baac660796fd4e98e05b50b58a8ed5e10603aec06c071aa3cecb145e63f"
+      },
+      {
+        "path": "source/vendor/supports-color/index.d.ts",
+        "size": 1008,
+        "sha256": "46d2f1f89f283e9dcba0526080efb84c1cfb4aac779e41cdef07ced9d75a2e39"
+      },
+      {
+        "path": "source/vendor/supports-color/index.js",
+        "size": 3567,
+        "sha256": "03cac3b1d3ea7400cd2904ab5bd157a26dc027444f7914789f60bd15e0b7dbb4"
+      }
+    ],
+    "compressedSize": 13293,
+    "unpackedSize": 41306,
+    "filename": "chalk-5.0.0.tgz"
+  }
+]

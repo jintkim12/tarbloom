@@ -12,7 +12,9 @@ const source = ['archive', 'compare', 'format'].map(name => {
     '\nreturn { ' + keys + ' };\n})();';
 });
 const demo = ['before', 'after'].map(name => read('examples/' + name + '.tgz', 'base64'));
+const chalk = JSON.parse(read('examples/chalk.json'));
 const code = ['"use strict";', ...source, 'const samples = ' + JSON.stringify(demo) + ';',
+  'const chalkSnapshots = ' + JSON.stringify(chalk) + ';',
   read('web/app.js')].join('\n').replaceAll('\r\n', '\n');
 new Script(code); // Fail the build on unsupported module syntax or duplicate names.
 if (/<\/script/i.test(code)) throw Error('Inline script would end early');

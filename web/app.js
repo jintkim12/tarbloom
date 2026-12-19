@@ -1,4 +1,4 @@
-// scripts/build.js provides readArchive, compare, markdown, escapeControls and samples.
+// scripts/build.js provides the comparison modules, samples and chalkSnapshots.
 const el = id => document.getElementById(id);
 const node = (tag, content, className) => {
   const element = document.createElement(tag);
@@ -36,6 +36,12 @@ function status(message = '', bad = false) {
   el('message').classList.toggle('bad', bad);
 }
 function renderSlots() {
+  const chalk = isDemo && pair[0]?.manifest?.name === 'chalk';
+  el('switch-example').hidden = !isDemo;
+  el('switch-example').textContent = chalk ? 'Try the missing file example' : 'Try Chalk 4 → 5';
+  el('chalk-context').hidden = !chalk;
+  if (chalk) el('chalk-context').querySelector('strong').textContent =
+    'Chalk ' + pair[0].manifest.version + ' → ' + pair[1].manifest.version;
   slots.forEach((button, i) => {
     const pkg = pair[i];
     const title = pkg ? pkg.filename : 'Choose ' + labels[i] + ' .tgz';
@@ -233,6 +239,16 @@ el('reset').onclick = () => {
   refresh();
 };
 el('demo').onclick = loadExample;
+function loadChalk() {
+  ++generation;
+  pair = [...chalkSnapshots];
+  isDemo = true;
+  refresh();
+}
+el('switch-example').onclick = () => {
+  if (pair[0].manifest.name === 'chalk') loadExample();
+  else loadChalk();
+};
 el('more').onclick = () => { visibleCount += 50; renderFindings(); };
 el('query').oninput = el('filter').onchange = () => { start = 0; table(); };
 el('back').onclick = () => { start -= pageSize; table(); };
@@ -264,4 +280,5 @@ el('copy-md').onclick = async () => {
 };
 el('help').onclick = () => el('guide').showModal();
 el('close-guide').onclick = () => el('guide').close();
-loadExample();
+if (location.hash === '#chalk') loadChalk();
+else loadExample();

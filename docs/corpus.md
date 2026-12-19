@@ -13,6 +13,22 @@ Tarbloom read **4,303 regular files across 12 published archives**. Comparing ea
 
 A changed file has the same path and different contents. Warnings flag changes for a maintainer to review. For example, Chalk 5.0.0 added an export map and changed its Node.js version range. Major releases can make these changes intentionally. Counts alone establish neither defects nor runtime compatibility. These packages were test inputs. Their inclusion implies no adoption or endorsement.
 
+## Try the Chalk comparison
+
+[Explore the four warnings in your browser](https://jintkim12.github.io/tarbloom/#chalk). The example bundles only file paths, sizes, hashes and relevant manifest fields. It reproduces the comparison offline. No Chalk source code runs.
+
+Chalk 4.1.2 used `main` to point at `source`. Version 5.0.0 removes that field, sets `type` to `module`, introduces an `exports` map and changes the supported Node.js range. A package that imports only `chalk` and one that relies on a private subpath may see different results. Review [Node’s package entry point rules](https://nodejs.org/api/packages.html#package-entry-points) and test the imports that matter for your consumers.
+
+To check the results, run the following in an empty folder, then drop the two archives into [Tarbloom](https://jintkim12.github.io/tarbloom/), older version first.
+
+```sh
+npm pack --ignore-scripts chalk@4.1.2 chalk@5.0.0
+```
+
+The unpacked size grew from 35,047 to 41,306 bytes. Notice that the root-level `index.d.ts` disappeared. Filtering by `index.d.ts` shows a declaration under `source/`, where the new manifest points. Seeing a file removed alone would miss that distinction.
+
+For maintainers regenerating the example, run `node scripts/chalk.js PATH_TO_ARCHIVES` from this repository. The script checks that the condensed snapshots produce the same report as the original tarballs.
+
 ## Reproduce
 
 From the repository root with Node.js 22 or newer, create a fresh directory. Only the npm download step requires registry access.

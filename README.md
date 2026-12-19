@@ -8,7 +8,9 @@ Run it offline in one HTML file or in CI with Node.js 22+. Both interfaces use t
 
 ## Try it
 
-The browser opens with two small example archives. The candidate still declares `dist/index.d.ts` but omits the file. It also drops the `./legacy` export and changes the minimum Node version. Swap the two archives to see which changes depend on direction.
+[Explore the Chalk 4 → 5 comparison](https://jintkim12.github.io/tarbloom/#chalk) without downloading a package. The root declaration disappears, but the new manifest points to a declaration under `source/`. [Reproduce all four warnings](docs/corpus.md#try-the-chalk-comparison) or [share what you found on your own release](https://github.com/jintkim12/tarbloom/discussions/1).
+
+The default example uses two small synthetic archives. The candidate still declares `dist/index.d.ts` but omits the file. It also drops the `./legacy` export and changes the minimum Node version. Swap the two archives to see which changes depend on direction.
 
 To try the CLI from source, run
 
@@ -74,4 +76,4 @@ Each input must contain one top-level folder with a UTF-8 `package.json`, a name
 
 ## Development
 
-Run `npm test` and `npm run build`. Open `dist/index.html` to use the local build. See the [project guide](docs/project/README.md) and [contribution notes](CONTRIBUTING.md). Released under the [MIT license](LICENSE).
+Run `npm test` and `npm run build`. Open `dist/index.html` to use the local build. To self-host, serve that single file at the root of any static HTTPS site. No server-side code or credentials are needed. See the [project guide](docs/project/README.md) and [contribution notes](CONTRIBUTING.md). Released under the [MIT license](LICENSE).

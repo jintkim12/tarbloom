@@ -30,7 +30,13 @@ test('offline page permits its own code and reproduces the CLI demo', async () =
   assert.ok(code.endsWith(ui));
   const core = code.slice(0, -ui.length);
   const embedded = new Script('(() => {\n' + core +
-    '\nreturn { readArchive, compare, markdown, samples }; })()').runInThisContext();
+    '\nreturn { readArchive, compare, markdown, samples, chalkSnapshots }; })()').runInThisContext();
+  const chalk = embedded.compare(...embedded.chalkSnapshots);
+  assert.deepEqual(chalk.findings.map(f => f.code),
+    ['main-removed', 'type-changed', 'node-changed', 'exports-added']);
+  assert.ok(chalk.findings.every(f => f.severity === 'warning'));
+  assert.equal(chalk.after.unpackedSize - chalk.before.unpackedSize, 6259);
+  assert.deepEqual(embedded.chalkSnapshots, JSON.parse(read('examples/chalk.json')));
   const inputs = ['before', 'after'].map(side => read('examples/' + side + '.tgz'));
   assert.deepEqual(embedded.samples, inputs.map(buffer => buffer.toString('base64')));
   const report = compare(...await Promise.all(inputs.map(readArchive)));
