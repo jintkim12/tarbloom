@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare npm tarballs locally. Review entry files, exports, package size and file changes before publishing.">
+  <title>Tarbloom · npm release comparison</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c43df'/%3E%3Cpath d='M16 5V27M5 16H27M8 8L24 24M24 8L8 24' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <!-- styles -->
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V14"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M7 8l5-5 5 5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12M7 10l5 5 5-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+  </svg>
+  <header><nav class="wrap" aria-label="Tarbloom">
+    <div class="brand">
+      <svg viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="petal" d="M0 -3 Q-10 -10 -4 -16 Q-1 -20 4 -19 Q10 -10 0 -3"/></defs>
+        <use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+      </svg>Tarbloom
+    </div>
+    <div class="tools">
+      <button id="help" class="link"><svg class="icon"><use href="#terminal"/></svg>Quick start</button>
+      <a href="https://github.com/jintkim12/tarbloom" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#external"/></svg></a>
+    </div>
+  </nav></header>
+  <main class="wrap">
+    <div class="headline">
+      <div><h1>Compare npm releases</h1><p>Drop two <code>.tgz</code> files to check entry points, exports and package size.</p></div>
+      <button class="link" id="reset"><svg class="icon"><use href="#reset"/></svg><span>Clear example</span></button>
+    </div>
+    <section class="pair" aria-label="Choose release files">
+      <button id="base" class="slot" aria-label="Choose baseline tarball">
+        <span class="cube"><svg class="icon"><use href="#box"/></svg></span>
+        <span class="identity"><small>Baseline</small><strong>Choose baseline .tgz</strong></span>
+        <svg class="icon"><use href="#upload"/></svg>
+      </button>
+      <button id="switch" title="Swap releases" aria-label="Swap releases" disabled><svg class="icon"><use href="#swap"/></svg></button>
+      <button id="candidate" class="slot" aria-label="Choose candidate tarball">
+        <span class="cube"><svg class="icon"><use href="#box"/></svg></span>
+        <span class="identity"><small>Candidate</small><strong>Choose candidate .tgz</strong></span>
+        <svg class="icon"><use href="#upload"/></svg>
+      </button>
+    </section>
+    <input type="file" id="picker" accept=".tgz,.tar.gz" hidden>
+    <div class="local"><svg class="icon"><use href="#lock"/></svg>Files stay on your device <span>·</span> 32 MiB per archive</div>
+    <div id="message" role="status" hidden></div>
+    <noscript>Enable JavaScript to compare local packages.</noscript>
+    <section id="report" aria-labelledby="package" hidden>
+      <div class="report-head">
+        <div class="package-info"><h2 id="package"></h2><span id="versions"></span><span id="example" class="pill">Example</span></div>
+        <div class="actions">
+          <button id="save" class="button" title="Download the complete report"><svg class="icon"><use href="#down"/></svg>JSON</button>
+          <button id="copy-md" class="button primary"><svg class="icon"><use href="#copy"/></svg>Copy Markdown</button>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="card review">
+          <div class="section-title"><h3>Findings</h3><span id="counts"></span></div>
+          <div id="findings"></div><button class="link" id="more" hidden>Show more findings</button>
+        </section>
+        <section class="card footprint">
+          <div class="section-title"><h3>Unpacked size</h3><span class="pill" id="growth"></span></div>
+          <div id="chart"></div>
+          <div class="metrics"><div>Compressed<strong id="gzip"></strong></div><div>Files<strong id="count"></strong></div></div>
+        </section>
+      </div>
+      <section class="card filelist">
+        <div class="section-title"><h3>Package files <span id="total"></span></h3>
+          <div class="filters"><label class="search"><svg class="icon"><use href="#find"/></svg><input id="query" type="search" placeholder="Search files" aria-label="Search files"></label>
+          <select id="filter" aria-label="Filter by file status">
+            <option value="all">All files</option><option value="diff">All changes</option><option value="added">Added</option>
+            <option value="removed">Removed</option><option value="changed">Changed</option><option value="unchanged">Unchanged</option>
+          </select></div>
+        </div>
+        <table aria-label="Package file comparison">
+          <thead><tr><th><button data-sort="path">Path</button></th><th><button data-sort="status">Status</button></th>
+            <th><button data-sort="before">Baseline</button></th><th><button data-sort="after">Candidate</button></th><th><button data-sort="delta">Change</button></th>
+          </tr></thead>
+          <tbody id="files"></tbody>
+        </table>
+        <div class="pager"><span id="shown" aria-live="polite"></span><div class="actions"><button id="back" class="button">Previous</button><button id="next" class="button">Next</button></div></div>
+      </section>
+    </section>
+    <section class="card empty" id="empty" hidden>
+      <h2 id="hint">Choose two archives to compare</h2>
+      <p>Use <code>npm pack --ignore-scripts</code> in each built package directory.</p>
+      <button class="button" id="demo">Load example</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>Tarbloom vAPP_VERSION · MIT</span><a href="https://github.com/jintkim12/tarbloom/issues" target="_blank" rel="noreferrer">Report an issue <svg class="icon"><use href="#external"/></svg></a></footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="section-title"><h2 id="guide-title">Quick start</h2><button class="link" aria-label="Close" id="close-guide"><svg class="icon"><use href="#close"/></svg></button></div>
+    <h3>1. Pack two versions</h3>
+    <p>Run the first command for a published baseline. Run the second in your built package directory. Both write a tarball into the current folder.</p>
+    <pre>npm pack your-package@1.0.0 --ignore-scripts
+npm pack --ignore-scripts</pre>
+    <h3>2. Review the archives</h3>
+    <p>Choose a baseline and a candidate with the same package name. Dropping a file replaces the example. Errors identify new missing targets. Review warnings for intentional changes. An unchanged issue appears as a note.</p>
+    <h3>3. Share the result</h3>
+    <p>Copy a Markdown summary for your pull request or download all results as JSON. Check for private package names and paths before sharing.</p>
+    <h3>In the terminal</h3>
+    <p>From the Tarbloom repository with Node.js 22 or newer, run</p>
+    <pre>node bin/tarbloom.js old.tgz new.tgz</pre>
+    <p>Tarbloom checks packaged files and metadata. Run your own consumer tests for API behavior.</p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <!-- app -->
+</body>
+</html>
