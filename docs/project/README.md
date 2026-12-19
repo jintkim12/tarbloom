@@ -19,3 +19,5 @@ Use Node.js 22 or newer with npm. Clone the repository and run commands from its
 Keep the parser read-only. No path in the archive should be opened on disk. Do not evaluate scripts, fetch dependencies or send a package to a service. Treat archive metadata as untrusted in every output format. Add tests alongside each change. Use sanitized reproductions with no proprietary package content.
 
 Tag releases from tested commits, updating the manifest, visible version and changelog together. Publish the standalone app and CLI archive on GitHub Releases. The public demo uses the same HTML bundle. Verify the published demo and asset contents after release.
+
+Keep the `npx` examples in the README and the Quick start dialog pinned to a published release commit. Test them in a clean folder against both the Chalk pair and the missing-declaration example before changing the pin.

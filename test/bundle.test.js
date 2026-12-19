@@ -7,6 +7,16 @@ import { readArchive } from '../src/archive.js';
 import { compare } from '../src/compare.js';
 import { markdown } from '../src/format.js';
 
+test('the browser and README run the same pinned CLI source', () => {
+  const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
+  const command = read('web/index.html').match(/<pre class="command">([^<]+)<\/pre>/)[1];
+  const prefix = command.split(' before.tgz')[0];
+  assert.match(prefix, /^npx --yes --ignore-scripts https:\/\/github\.com\/jintkim12\/tarbloom\/archive\/[0-9a-f]{40}\.tar\.gz$/);
+  const readme = read('README.md');
+  assert.ok(readme.includes(prefix + ' chalk-4.1.2.tgz chalk-5.0.0.tgz --format markdown'));
+  assert.ok(readme.split('## Use in CI')[1].includes(prefix));
+});
+
 test('UI controls and SVG symbols have unique IDs and all references resolve', () => {
   const source = name => readFileSync(new URL('../web/' + name, import.meta.url), 'utf8');
   const html = source('index.html');

@@ -12,7 +12,18 @@ Run it offline in one HTML file or in CI with Node.js 22+. Both interfaces use t
 
 The default example uses two small synthetic archives. The candidate still declares `dist/index.d.ts` but omits the file. It also drops the `./legacy` export and changes the minimum Node version. Swap the two archives to see which changes depend on direction.
 
-To try the CLI from source, run
+### Run a comparison in the terminal
+
+With Node.js 22+ and npm, run these two commands in an empty folder. The first downloads two public packages from npm. The second uses `npx` to fetch and run Tarbloom from the [v0.1.0 source commit](https://github.com/jintkim12/tarbloom/commit/8cc758d5c48f26bc7282144aab8ef348fa8123c2). Neither command runs Chalk’s code.
+
+```sh
+npm pack --ignore-scripts chalk@4.1.2 chalk@5.0.0
+npx --yes --ignore-scripts https://github.com/jintkim12/tarbloom/archive/8cc758d5c48f26bc7282144aab8ef348fa8123c2.tar.gz chalk-4.1.2.tgz chalk-5.0.0.tgz --format markdown
+```
+
+Expect four warnings, zero errors and 6,259 extra unpacked bytes. Replace the two filenames in the second command to check your own release. The comparison runs locally.
+
+To reproduce an error from a checkout instead, run
 
 ```sh
 git clone https://github.com/jintkim12/tarbloom.git
@@ -33,7 +44,7 @@ npm pack --ignore-scripts
 
 The first command can contact the npm registry. The second uses your local build. If your project normally builds during `prepack`, run your trusted build step first. Keep the two tarballs in separate directories if their names would collide.
 
-Drop both archives into [Tarbloom](https://jintkim12.github.io/tarbloom/) or use the CLI. For an offline copy, open `Tarbloom.html` from the [release downloads](https://github.com/jintkim12/tarbloom/releases/latest). You can also install the CLI archive from that release into a tools directory with `npm install --ignore-scripts --no-save ./tarbloom-0.1.0.tgz`.
+Drop the published archive onto **Baseline** and the new archive onto **Candidate** in [Tarbloom](https://jintkim12.github.io/tarbloom/). For an offline copy, open `Tarbloom.html` from the [release downloads](https://github.com/jintkim12/tarbloom/releases/latest). You can also install the CLI archive from that release into a tools directory with `npm install --ignore-scripts --no-save ./tarbloom-0.1.0.tgz`.
 
 ```sh
 npx --no-install tarbloom before.tgz after.tgz --format markdown
@@ -53,11 +64,14 @@ The checker inspects `main`, `module`, `types`, `typings`, `bin` and `exports`. 
 
 ## Use in CI
 
-After preparing both archives and making the CLI available, add a step like this to GitHub Actions. It allows up to 8 KiB of unpacked growth and fails on new missing files.
+In a GitHub Actions job with Node.js 22+ and npm, add this step after creating the two archives. Adjust the filenames to match your build. It downloads the pinned Tarbloom version, writes the report to the job summary and fails on new missing files or more than 8 KiB of unpacked growth.
 
 ```yaml
 - name: Review package contents
-  run: node bin/tarbloom.js before.tgz after.tgz --max-growth 8192 --format markdown >> "$GITHUB_STEP_SUMMARY"
+  shell: bash
+  run: |
+    npx --yes --ignore-scripts https://github.com/jintkim12/tarbloom/archive/8cc758d5c48f26bc7282144aab8ef348fa8123c2.tar.gz \
+      before.tgz after.tgz --max-growth 8192 --format markdown >> "$GITHUB_STEP_SUMMARY"
 ```
 
 | Option | Behavior |
