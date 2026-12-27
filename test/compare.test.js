@@ -141,6 +141,23 @@ test('distinguishes losing a mode from a repointed default that still covers it'
   assert.deepEqual(codes(compare(a, snapshot({ exports: './a.js' }, ['a.js']))), []);
 });
 
+test('continues past null alternatives without losing import or require', () => {
+  const base = snapshot({ exports: './ok.js' }, ['ok.js']);
+  for (const exports of [[null, './ok.js'], [{ import: null, require: [null] }, './ok.js']]) {
+    assert.deepEqual(compare(base, snapshot({ exports }, ['ok.js'])).findings, []);
+  }
+});
+
+test('a null condition blocks its sibling default but permits an outer fallback', () => {
+  const base = snapshot({ exports: './ok.js' }, ['ok.js']);
+  const rule = { require: null, default: './ok.js' };
+  const result = compare(base, snapshot({ exports: rule }, ['ok.js']));
+  assert.deepEqual(codes(result), ['condition-removed']);
+  assert.match(result.findings[0].detail, /for require under/);
+  const replacement = snapshot({ exports: [rule, './other.js'] }, ['ok.js', 'other.js']);
+  assert.deepEqual(compare(base, replacement).findings, []);
+});
+
 test('does not demand unused fallback array members', () => {
   const a = snapshot({ exports: ['./exists.js', './fallback.js'] }, ['exists.js']);
   assert.deepEqual(codes(compare(a, a)), []);

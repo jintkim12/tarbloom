@@ -75,8 +75,28 @@ function exportFile(target) {
 // Model the two Node entry modes for change detection. The file audit also
 // visits custom conditions, even those that Node does not activate by default.
 const modes = ['import', 'require'];
-function applies(conditions, mode) {
-  return conditions.every(c => ['default', 'node', 'module-sync', 'node-addons', mode].includes(c));
+
+// A matching null stops a condition object, but an enclosing fallback array
+// can continue. Flattening the branches loses that distinction.
+function selectTarget(value, mode) {
+  if (Array.isArray(value)) {
+    let fallback = value.length ? undefined : null;
+    for (const child of value) {
+      const result = selectTarget(child, mode);
+      if (result === null) fallback = null;
+      else if (result !== undefined) return result;
+    }
+    return fallback;
+  }
+  if (isRecord(value)) {
+    for (const [key, child] of Object.entries(value)) {
+      if (!['default', 'node', 'module-sync', 'node-addons', mode].includes(key)) continue;
+      const result = selectTarget(child, mode);
+      if (result !== undefined) return result;
+    }
+    return;
+  }
+  return value === null ? null : exportFile(value);
 }
 
 function inspect({ manifest, files }) {
@@ -148,7 +168,9 @@ function inspect({ manifest, files }) {
     }
     const pattern = key.includes('*');
     const leaves = [...branches(value)];
-    rules.set(key, leaves);
+    // Resolve once per rule, after branches has checked tree depth and size.
+    const targets = modes.map(mode => selectTarget(value, mode));
+    rules.set(key, { leaves, targets });
     if (pattern) patterns.push({ key, match: matcher(key) });
     else routes.add(key);
     for (const { target, path, conditions } of leaves) {
@@ -196,24 +218,24 @@ function inspect({ manifest, files }) {
       })?.key;
     }
     if (!key) return;
-    const leaves = rules.get(key);
+    const { leaves, targets } = rules.get(key);
     const present = new Set();
     const selected = new Map();
     let example;
     let declared = false;
-    for (const { path, conditions, target } of leaves) {
+    for (const { path } of leaves) {
       spend();
-      if (!path && target !== null) continue;
+      if (!path) continue;
       let file = path;
       if (path && part && path.includes('*')) {
         spend(path.length + part.length * (path.split('*').length - 1));
         file = path.replaceAll('*', () => part);
       }
       const packed = paths.has(file);
-      if (path) declared = true;
+      declared = true;
       if (packed) example ??= file;
-      for (const mode of modes) {
-        if (selected.has(mode) || !applies(conditions, mode)) continue;
+      for (const [index, mode] of modes.entries()) {
+        if (targets[index] !== path) continue;
         selected.set(mode, file);
         if (packed) present.add(mode);
       }

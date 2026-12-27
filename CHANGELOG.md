@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed a false warning about lost import or require support when a package export array falls back from a null option to a packed file.
+
 ## 0.1.0
 
 Initial public release.
